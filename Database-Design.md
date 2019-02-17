@@ -1,1 +1,1 @@
-# Databázový nárh
+Databázový diagram sme kreslili pomocou super fancy nástroja [dbdiagram.io](https://dbdiagram.io/home).
