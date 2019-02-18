@@ -1,0 +1,1 @@
+Wireframes boli vytvorene pomocou ňuňavého nástroja [wireframe.cc](https://wireframe.cc/).
