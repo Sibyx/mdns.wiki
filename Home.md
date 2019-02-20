@@ -1,1 +1,3 @@
-Welcome to the dbs2019-project-assignment-nightgaunt wiki!
+- [Špecifikácia](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/wiki/Specification)
+- [Databázový návrh](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/wiki/Database-Design)
+- [Wireframes](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/wiki/Wireframes)
