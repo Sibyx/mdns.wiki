@@ -4,6 +4,8 @@ správu zapožcaných exemplárov a základný štatistický prehľad o zbierke 
 je umožnená iba autorizovaným používateľom, možnosť prezerania a vyhľadávania je pre všetkých návštevníkov.
 Súčasťou je jednoduchý import/export mechanizmus.
 
+Pôvodný prepis komunikácie s klientom (spolu s gramatickými chybami) sa nachádza v tomto [dokumente](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/blob/master/_docs/client_notes.pdf).
+
 ## Komponenty
 
 V tejto časti zadefinujeme základné členenie aplikácie (toto členenie reflektuje aj členenie Django projektu 
