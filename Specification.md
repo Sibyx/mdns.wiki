@@ -2,7 +2,7 @@ Digitálna databáza exemplárov v entomoligickej zbierke. Systém je implemento
 Systém slúži na vytváranie, kategorizovanie a vyhľadávanie záznamov. Zároveň umožnuje generovanie QR štítkov,
 správu zapožcaných exemplárov a základný štatistický prehľad o zbierke formou jednoduche dahsboard. Správa aplikácie
 je umožnená iba autorizovaným používateľom, možnosť prezerania a vyhľadávania je pre všetkých návštevníkov.
-Súčasťou je jednoduchý import/export mechanizmus.
+Súčasťou je jednoduchý import/expwort mechanizmus.
 
 ## Komponenty
 
