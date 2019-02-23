@@ -48,6 +48,7 @@ Import / Export podlieha nasledujúcim častiam systému:
 - Exempláre
 - Krabice
 - Kontakty
+- Taxonomické číselníky (rody, poddruhy, druhy)
 
 ### Štatistiky
 
@@ -61,17 +62,128 @@ aplikácie aj z dôvodou monitorovania používanosti systému za účelom zlep�
 
 ## Entity
 
-### Krabica (Box)
+Nižsie opisujeme nosné entity nad ktorými bude postavený dátový model systému. V zoznamoch atríbutov zobruzujeme iba informácie
+o spojené s dátami. Meta informácie ako identifikátory, časové údaje alebo cudzie klúčne ešte nie sú zohľadnené. Jedná sa 
+logický popis dátového modelu. Dynamické atribúty (agregácie) nie sú taktiež zohľadnené.
 
-### Zapožičanie (Rent)
-
-### Kontakt (Contact)
+Moholo by byť zaujímavé aplikovať jednotlivé entity kompatilne s pravidlami semantic webu. Napríklad definovať entity
+podľa [schema.org](https://schema.org).
 
 ### Exemplár (Item)
 
+Exemplár je entita, ktorá nesie informácie o zázname v kartotéke (zbierke). Obsahuje taxonomické informácie, informácie o zbere,
+príslušnť ku kategórii, fotografie a možnosti poznámkovania.
+
+Treba zhodnotit akú taxonomickú hrierarchiu a naming použijeme (zisti od Mareka). Je nutné rozumnie vytvoriť databázovú
+hierarchiu a zamyslieť sa nad možnosťou pre autocomplete. Treba myslieť na to, že databáza nemusí byť kompletná.
+Zbytočne nekomplikovať vnútornú štruktúru. Externé databázy by som používal iba na čítanie pre generovaní formulára,
+dáta by sa následne importovali a vytváral by som vlastnú vnútornú štruktúru, ktorá by bola plne kompatibilná
+s nejakým formálnym modelom. 
+
+**Konvencie**:
+
+- [ICZN](https://en.wikipedia.org/wiki/International_Code_of_Zoological_Nomenclature)
+
+**Databázy**:
+
+- [Cataloguq of life](http://www.catalogueoflife.org/): Podklad pre taxonomický autocomplete.
+- [ITIS](https://www.itis.gov): Taxonimicka databaza (tomuto vôbec nerozumiem, je to nejaká grafová databáza)
+- [Science+](https://speciesplus.net/): Taxonomicka databaza (tu si stiahol ten pekný Excel)
+
+**Atribúty**:
+
+- nickname: možnosť prepísať automaticky generovaný taxonomický názov
+- genus: rod
+- subgenus: podrod
+- spieces: druh
+- form: forma
+- description
+	- author
+	- year
+- note: priestor pre poznámky
+- gender: číselník, nepovinný
+- dna
+	- informácia či bol exemplár podrobený DNA testu
+	- typ testu
+	- dodatočná informácia o testovaní
+- photos: fotografie exempláru
+- labels: rozmýšlam že by bolo zaujímave dať možnosť pridávať rôzne labels pre exempláre prípadne krabice
+
+### Krabica (Box)
+
+Krabica je záznam reprezentujpúci fyzickú krabicu kde je exemplár umiestnený. Má kategorizačný charakter.
+Väčšina atribútov krabice bude počítaná dynamicky na základe jej obsahu, nižšie vypocujeme
+
+**Atribúty**:
+
+- title (názov): logický názov krabice (napr. Mravce 4)
+- description: ľubovolný popis krabice (nejakých richtext)
+
+### Zapožičanie (Rent)
+
+Informácie o zapožičaní krabice alebo exempláru. Potrebujeme časové ohraničenia a kontaktnú osobu. Na základe tých informácií
+sa budú generovať zmluvy.
+
+**Atribúty**:
+
+- title: nejaký stručný názov zapožičania (Martin Mravce - Marec 2016)
+- date_from
+- date_to
+- contact: kontaktná osoba
+- boxes (m:n)
+- items (m:n)
+- description
+
+### Kontakt (Contact)
+
+Entita na ktorú odkazuje zapožičanie ako na kontaktnú osobu. Držíme kvôli možnosti automatického doplňovaňia.
+Dáta a názvy entít by mohli byť platný [schema.org Person](https://schema.org/Person).
+
+**Atribúty**:
+
+- name: meno
+- surname: priezvisko
+- organization
+- email
+- skype
+- phone
+- address
+	- street1
+	- street2
+	- city
+	- postal code
+	- country
+
 ### Fotografia (Photo)
 
-## Procesy
+Záznam reprezentujúci fotografiu priradenú exempláru. Obsahuje metainformácie o súbore, prípadný popis alebo infomrácie 
+o obsahu fotografie. Metainformácie o súbore preskakujeme zo zoznamu atribútov.
+
+Bolo by zaujímave čítať EXIF záznamy (má zmysel robiť cache a tieto infomácie prečítať iba raz a uložiť ich do DB?).
+
+**Atribúty**:
+
+- description: rich text popis snímky
+- happened_at: dátum vyhotovenia snímku (EXIF vie pomôcť ale nerád sa spolieham)
+- type: má zmysel vytvárať nejaký typ pre fotografie? 
+
+### Používateľ
+
+Systém spravujú autorizovaní používatelia, ktorí ako jediný vedia vykonávať zmeny. V tejto fáze projektu,
+bude stačit rozdeľovať používateľov na prihlásených a anonýmnych. Nakoľko je ale potenciál na pokračovanie v projekte,
+postavíme si základy pre správu právomocí na základe [RBAC](https://en.wikipedia.org/wiki/Role-based_access_control).
+
+Momentálne každý prihlásený používateľ bude administrátor.
+
+**Atribúty**:
+
+- name
+- surname
+- role
+- email
+- password
+
+## Stories
 
 ### Pridanie exempláru
 
@@ -82,3 +194,4 @@ aplikácie aj z dôvodou monitorovania používanosti systému za účelom zlep�
 ### Vyhľadávanie
 
 ### Zapožičanie
+
