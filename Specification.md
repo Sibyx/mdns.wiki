@@ -69,7 +69,7 @@ logický popis dátového modelu. Dynamické atribúty (agregácie) nie sú takt
 Moholo by byť zaujímavé aplikovať jednotlivé entity kompatilne s pravidlami semantic webu. Napríklad definovať entity
 podľa [schema.org](https://schema.org).
 
-### Exemplár (Item)
+### Exemplár (Specimen)
 
 Exemplár je entita, ktorá nesie informácie o zázname v kartotéke (zbierke). Obsahuje taxonomické informácie, informácie o zbere,
 príslušnť ku kategórii, fotografie a možnosti poznámkovania.
