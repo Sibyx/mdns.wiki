@@ -185,13 +185,17 @@ Momentálne každý prihlásený používateľ bude administrátor.
 
 ## Stories
 
-### Pridanie exempláru
+### Prihlásenie
 
 ### Pridanie krabice
 
-### Hromadná editácia
+### Pridanie exempláru
 
 ### Vyhľadávanie
 
 ### Zapožičanie
+
+### Dashboard
+
+### Hromadná editácia
 
