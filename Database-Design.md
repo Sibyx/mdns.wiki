@@ -32,5 +32,5 @@ docker pull schemacrawler/schemacrawler
 
 docker run -v $(pwd):/share --rm -i -t --entrypoint=/bin/bash schemacrawler/schemacrawler
 
-/opt/schemacrawler/schemacrawler.sh -server=mysql -database=ccs -host=azowo-mariadb.cbddfid1htva.eu-central-1.rds.amazonaws.com -user=azowoadmin -password=REALNE_HESLO -infolevel standard -command schema -outputformat png -outputfile /share/mdns.png
+/opt/schemacrawler/schemacrawler.sh -server=postgresql -database=mdns -host=localhost -user=jdubec -password=REALNE_HESLO -infolevel standard -command schema -outputformat png -outputfile /share/mdns.png
 ```
