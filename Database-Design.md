@@ -23,4 +23,4 @@ ktorý na tvorbu EER diagramov bohate stačí.
 
 ## Vizualizácia reálnej DB
 
-![Database Diagram](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/blob/develo/_docs/database.png)
+![Database Diagram](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/blob/develop/_docs/database.png)
