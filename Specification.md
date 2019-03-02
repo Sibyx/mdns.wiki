@@ -48,7 +48,7 @@ Import / Export podlieha nasledujúcim častiam systému:
 - Exempláre
 - Krabice
 - Kontakty
-- Taxonomické číselníky (rody, poddruhy, druhy)
+- Taxonomické číselníky (rody, poddruhy, druhy, organizmy)
 
 ### Štatistiky
 
