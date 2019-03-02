@@ -23,14 +23,4 @@ ktorý na tvorbu EER diagramov bohate stačí.
 
 ## Vizualizácia reálnej DB
 
-Na vygenerovanie ubrazu fyzickej databázy som použil [SchemaCrawler](https://www.schemacrawler.com/).
-
-Postup na vygenerovanie najnovšej verzie:
-
-```bash
-docker pull schemacrawler/schemacrawler
-
-docker run -v $(pwd):/share --rm -i -t --entrypoint=/bin/bash schemacrawler/schemacrawler
-
-/opt/schemacrawler/schemacrawler.sh -server=postgresql -database=mdns -host=localhost -user=jdubec -password=REALNE_HESLO -infolevel standard -command schema -outputformat png -outputfile /share/mdns.png
-```
+![Database Diagram](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/blob/develo/_docs/database.png)
