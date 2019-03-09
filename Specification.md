@@ -187,10 +187,12 @@ Momentálne každý prihlásený používateľ bude administrátor.
 
 ### Prihlásenie
 
-**Scénár č.1**
-
 - **Verzia**: v1.0
+- **Scénár**: 1
 - **Milestone**: [Autentifikácia & implementácia ORM mapovania](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/milestone/2)
+- **Issues**
+	- [Prihlásenie a autentifikácia](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/issues/4)
+	- [Implementácia ORM](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/issues/3)
 
 Používateľ je schopný pristúpiť do zabezpečenej časti aplikácie pomocou svojho mena a heslo. Aplikácia si
 samozrejme pamätá aktívne prihlásenie. Používateľ sa prihlasuje pomocou svojho e-mailu a heslo.
@@ -204,6 +206,35 @@ zjednudúšíme už existujúcou komponentou [django2-semantic-ui](https://githu
 pre naše potreby musíme upraviť.
 
 ### Pridanie krabice
+
+- **Verzia**: v1.0
+- **Scénár**: 2
+- **Milestone**: [2. Odovzdanie: Import & krabice](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/milestone/3)
+- **Issues**:
+	- [Správa krabíc](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/issues/8)
+
+Proces manálneho pridania krabicke v rátane jej upravovania a listovania už existujúcich krabíc. Cieľom je vytvoriť
+jednoduché a intuitívne prostredie v rámci ktorého vieme spravovať tisíce záznamov o krabiciach.
+
+Súčasťou procesu je aj vygenerovanie QR kódu, ktorý reprezentuje krabicu.
+
+### Import entomoligockých dát
+
+- **Verzia**: v1.0
+- **Scénár**: 3
+- **Milestone**: [2. Odovzdanie: Import & krabice](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/milestone/3)
+- **Issues**:
+	- [Import entomoligockých dát](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/issues/9)
+
+Aby sme mohli zabezpečiť čo najlepší UX, systém umožňuje autocomplete mechanizmus. Pre úspešnú implementáciu tohoto
+mechanizmu je nevyhnutné dopredu pri inštalácii systému predvyplniť entomologickú databázu.
+
+V prvej verzii budeme podporovať dataset od [Science+](https://speciesplus.net/), kde sa dá stiahnuť CSV súbor,
+ktorý obsahuje cca 178 tisíc rôznych živočíchov, čo na prvotnú verziu a testovanie úplne stačí. Pre produkčné využitie
+bude potrebné nájsť ale iný zdroj dát nakoľko systém má byť primárne používaný v oblasti entomológie.
+
+V rámci zjednodušenia bude stačiť implementovť import iba ako 
+[django-admin](https://docs.djangoproject.com/en/2.1/howto/custom-management-commands/) príkaz.
 
 ### Pridanie exempláru
 
