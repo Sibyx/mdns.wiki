@@ -183,9 +183,25 @@ Momentálne každý prihlásený používateľ bude administrátor.
 - email
 - password
 
-## Stories
+## Scenáre
 
 ### Prihlásenie
+
+**Scénár č.1**
+
+- **Verzia**: v1.0
+- **Milestone**: [Autentifikácia & implementácia ORM mapovania](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/milestone/2)
+
+Používateľ je schopný pristúpiť do zabezpečenej časti aplikácie pomocou svojho mena a heslo. Aplikácia si
+samozrejme pamätá aktívne prihlásenie. Používateľ sa prihlasuje pomocou svojho e-mailu a heslo.
+
+Vytvoráranie používateľov v prvej fáze projektu bude výnimočné a na takéto účely nám bude stačiť východzí
+konzolový nástroj [createsuperuser](https://docs.djangoproject.com/en/2.1/ref/django-admin/#createsuperuser),
+ktorý treba avšak patrične upraviť a nakofigurovať pre naše potreby.
+
+V rámci spomínaného scenára nainštalujeme aj front-end framework [Semantic UI](https://semantic-ui.com). Prácu si 
+zjednudúšíme už existujúcou komponentou [django2-semantic-ui](https://github.com/Sibyx/django2-semantic-ui), ktorú avšak tiež 
+pre naše potreby musíme upraviť.
 
 ### Pridanie krabice
 
