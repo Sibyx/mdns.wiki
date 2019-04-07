@@ -11,20 +11,19 @@ Používame štandardný produkčný Python stack:
 
 ## Používateľ
 
-``
-# Creation
+```
 sudo useradd mdns
 
 # Homedir
-mkdir /var/www/mdns
-chown mdns:mdns /var/www/mdns
-usermod -d /var/www/mdns mdns
+sudo mkdir /var/www/mdns
+sudo chown mdns:mdns /var/www/mdns
+sudo usermod -d /var/www/mdns mdns
 
 # Default shell
-usermod --shell /bin/bash mdns
+sudo usermod --shell /bin/bash mdns
 
 # Password
-passwd mdns
+sudo passwd mdns
 
 # SSH keys
 ssh-keygen -t rsa
