@@ -11,13 +11,13 @@ Používame štandardný produkčný Python stack:
 
 ## Používateľ
 
-```
+```bash
 sudo useradd mdns
 
 # Homedir
-sudo mkdir /var/www/mdns
-sudo chown mdns:mdns /var/www/mdns
-sudo usermod -d /var/www/mdns mdns
+sudo mkdir /home/mdns
+sudo chown mdns:mdns /home/mdns
+sudo usermod -d /home/mdns mdns
 
 # Default shell
 sudo usermod --shell /bin/bash mdns
@@ -35,7 +35,7 @@ Vygenerovaný SSH kľúč pridáme ako **GitHub Deploy Key**.
 
 ### Inštalácia
 
-```
+```bash
 sudo apt install nginx
 ```
 
@@ -43,14 +43,42 @@ sudo apt install nginx
 
 Povolíme iba HTTPS prístup na server (port 443) a aktivujeme firewall.
 
-```
+```bash
 sudo ufw allow 'Nginx HTTPS'
 sudo ufw enable
 ```
 
 ### Nastavenie služby
 
-```
+```bash
 sudo systemctl enable nginx
 sudo systemctl start nginx
+```
+
+## Python
+
+Python3 je súčasť tradičnej Ubuntu 18.04 inštalácie na DigitalOcean. My potrebujeme doinštalovať iba niekoľko ďaľších súčastí, ktoré sú potrebné pre prípravu prostredia na beh ablikácie:
+
+- pip
+- virtualenv
+- Pipenv
+
+```bash
+sudo apt install python3-pip python3-venv
+```
+
+### Pipenv
+
+Pipenv musí byť nainštalovaný pre používateľa, ktorý bude inštalovať aplikáčné závislosti, čiže u nás používateľ `mdns`.
+
+```bash
+su mdns
+pip3 install pipenv --user
+```
+
+Musíme upraviť systémovú `$PATH` premennú aby načítavala user installed pip balíčky. Docielime tak vytvorením súboru `.bashrc` v domovskom adresáry používateľa `mdns` s nasledujúcim obsahom:
+
+```bash
+export PYTHON_BIN_PATH="$(python3 -m site --user-base)/bin"
+export PATH="$PATH:$PYTHON_BIN_PATH"
 ```
