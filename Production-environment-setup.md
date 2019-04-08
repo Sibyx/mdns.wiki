@@ -67,13 +67,21 @@ Python3 je súčasť tradičnej Ubuntu 18.04 inštalácie na DigitalOcean. My po
 sudo apt install python3-pip python3-venv
 ```
 
-### Pipenv
+### Pipenv & Pyenv
 
-Pipenv musí byť nainštalovaný pre používateľa, ktorý bude inštalovať aplikáčné závislosti, čiže u nás používateľ `mdns`.
+[Pipenv](https://github.com/pypa/pipenv) musí byť nainštalovaný pre používateľa, ktorý bude inštalovať aplikáčné závislosti, čiže u nás používateľ `mdns`.
+
+[Pyenv](https://github.com/pyenv/pyenv) je nástroj, ktorý slúži na automatizovanú inštaláciu chýbajúcich Python interprétov. Pipenv ho používa ak verzia chýba interprét definovaný v Pipfile.
 
 ```bash
+# Log in as application user
 su mdns
+
+# Install pipenv locally
 pip3 install pipenv --user
+
+# Install Pyenv using pyenv-installer
+curl https://pyenv.run | bash
 ```
 
 Musíme upraviť systémovú `$PATH` premennú aby načítavala user installed pip balíčky. Docielime tak vytvorením súboru `.bashrc` v domovskom adresáry používateľa `mdns` s nasledujúcim obsahom:
