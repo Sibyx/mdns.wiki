@@ -90,3 +90,27 @@ Musíme upraviť systémovú `$PATH` premennú aby načítavala user installed p
 export PYTHON_BIN_PATH="$(python3 -m site --user-base)/bin"
 export PATH="$PATH:$PYTHON_BIN_PATH"
 ```
+
+## PostgreSQL
+
+### Inštalácia
+
+```bash
+sudo apt install postgresql postgresql-contrib
+sudo uwf enable postgresql
+systemctl enable postgresql
+systemctl start postgresql
+```
+
+### Vytovrenie používateľa
+
+```bash
+sudo useradd jdubec
+sudo su postgresql
+psql
+
+CREATE USER jdubec WITH PASSWORD 'password';
+CREATE DATABAE jdubec OWENR jdubec;
+
+\q
+```
