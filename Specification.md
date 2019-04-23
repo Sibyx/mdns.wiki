@@ -253,6 +253,8 @@ Prehľad kde používateľ má možnosť vidieť informácie o svojej entomologi
 - **Verzia**: v1.0
 - **Scénár**: 5
 - **Milestone**: [3. Odovzdanie: Správa exemplárov & Dashboard](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/milestone/4)
+- **Issues**:
+	- [Dashboard](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/issues/25)
 
 ### Vyhľadávanie
 
