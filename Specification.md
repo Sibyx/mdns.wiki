@@ -238,11 +238,25 @@ V rámci zjednodušenia bude stačiť implementovť import iba ako
 
 ### Pridanie exempláru
 
+Interaktívny formulár, ktorý prevedie používateľa procesom pridania nového exempláru do zbierky. 
+
+- **Verzia**: v1.0
+- **Scénár**: 4
+- **Milestone**: [3. Odovzdanie: Správa exemplárov & Dashboard](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/milestone/4)
+- **Issues**:
+	- [Správa exemplárov](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/issues/21)
+
+### Dashboard
+
+Prehľad kde používateľ má možnosť vidieť informácie o svojej entomologickej zbierke (veľkosť, rozloženie poďla taxonomických atribútov, rast zbierky v čase).
+
+- **Verzia**: v1.0
+- **Scénár**: 5
+- **Milestone**: [3. Odovzdanie: Správa exemplárov & Dashboard](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/milestone/4)
+
 ### Vyhľadávanie
 
 ### Zapožičanie
-
-### Dashboard
 
 ### Hromadná editácia
 
