@@ -15,9 +15,39 @@ V tejto časti dokumentácie detailne rozoberieme implementáciu projektu. Začn
 
 # Konfigurácia
 
+V projekte aktuálne rozoznávame dva druhy prostredia v ktorých može aplikácia bežať. Zdieľaná konfigurácia projektu sa nachádza v súbore `base.py` , rozdiely sa nachádzajú v súboroch (ktoré dedia obsah z `base.py`) pomenovaných podľa prostredí.
+
+Citlivé údaje ako heslá sa nenachádzajú zdrojových kódoch ale sú načítavané z prostredia (environemnt variables) alebo z `.env` súboru (v prípade, že existuje v koreni projektu). **Z prostredia je možné načítať len vybrané konfiguračné hodnoty!**
+
+Prístup na databázu sa celý definuje cez prostredie, príklad `.env` súboru sa nachádza v `.env.example`.
+
+## Development
+
+Cesta: `settings/development.py`
+
+Prostredie uspôsobené na vývoj aplikácie. Zapína Django DEBUG mód, definuje lokálnu časovú zónu a pravidlá pre generovanie demonštračných dát (development potrebuje menšiu DB).
+
+## Production
+
+Cesta: `settings/production.py`
+
+Prepnutie časovej zóny na UTC, definícia hostname a aktivovanie aplikačného monitoringu.
+
 # Aplikácie
 
 ## Core
+
+V tejto aplikácii je zadefinované celé ORM mapovanie projektu:
+
+- `core/models/*`: Django Model objekty. Každý model je v separátnom súbore kvôli prehľadnosti, vždy definujeme `def __str__` metódy, zjednodušuje to front-end. Aby projekt spoznal model, musí byť importovaný v `core/models/__init__.py`
+- `core/managers/*`: Django Manager. V projekte sú aktuálne dva, jeden ktorý definuje správanie pre vytváranie požívateľa kvôli funkčnosti django-admin modulu. Druhý je implementácia BaseManagera kde je vyriešený soft-delete.
+- `core/migrations`: Django Migrations, ktoré sa používajú na vytváranie schémy.
+
+### BaseModel
+
+Abstraktný model, od ktorého dedí každý model v projekte. Definuje zdieľané stĺpce, soft-delete/hard-delete (pomocou vlastného QuerySet a Manager objektu). Prepisuje default `objects` manager na taký, ktorý vracia iba nezmazané záznamy (za zmazaný záznam sa považuje záznam s vyplnenou hodnotou `deleted_at`).
+
+V rámci BaseManager je aj implementovaná metóda `random()`, ktorá vracia náhodný záznam.
 
 ## Importer
 
