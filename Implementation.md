@@ -1,5 +1,9 @@
 V tejto časti dokumentácie detailne rozoberieme implementáciu projektu. Začneme opisom adresárovej štruktúry, prejde celým opisom [MVC architektúry](https://cs.wikipedia.org/wiki/Model-view-controller) a opíšeme jednodlivé [Django aplikácie](https://docs.djangoproject.com/en/2.2/ref/applications/).
 
+Projekt bol vyvýjaný na macOS 10.14 so systémovým Python interprétom verzie 3.7 v PyCharm IDE od Jetbrains. Ako debugger sme použili Python štandardnú knižnicu [pdb](https://docs.python.org/3/library/pdb.html).
+
+Jazyk zdrojového kódu je angličtina, code style sa riadi podľa [PEP8](https://www.python.org/dev/peps/pep-0008/). Každý text v projekte sa lokalizuje cez gettext.
+
 # Štruktúra projektu
 
 - `_docs`: Súbory spojené s dokumentáciou projektu (obrázky, diagramy, MySQL Worbench model)
@@ -39,8 +43,8 @@ Prepnutie časovej zóny na UTC, definícia hostname a aktivovanie aplikačného
 
 V tejto aplikácii je zadefinované celé ORM mapovanie projektu:
 
-- `core/models/*`: Django Model objekty. Každý model je v separátnom súbore kvôli prehľadnosti, vždy definujeme `def __str__` metódy, zjednodušuje to front-end. Aby projekt spoznal model, musí byť importovaný v `core/models/__init__.py`
-- `core/managers/*`: Django Manager. V projekte sú aktuálne dva, jeden ktorý definuje správanie pre vytváranie požívateľa kvôli funkčnosti django-admin modulu. Druhý je implementácia BaseManagera kde je vyriešený soft-delete.
+- `core/models`: Django Model objekty. Každý model je v separátnom súbore kvôli prehľadnosti, vždy definujeme `def __str__` metódy, zjednodušuje to front-end. Aby projekt spoznal model, musí byť importovaný v `core/models/__init__.py`
+- `core/managers`: Django Manager. V projekte sú aktuálne dva, jeden ktorý definuje správanie pre vytváranie požívateľa kvôli funkčnosti django-admin modulu. Druhý je implementácia BaseManagera kde je vyriešený soft-delete.
 - `core/migrations`: Django Migrations, ktoré sa používajú na vytváranie schémy.
 
 ### BaseModel
@@ -50,5 +54,11 @@ Abstraktný model, od ktorého dedí každý model v projekte. Definuje zdieľan
 V rámci BaseManager je aj implementovaná metóda `random()`, ktorá vracia náhodný záznam.
 
 ## Importer
+
+Časť projektu zodpovedná za dve časti: import z externých zdrojov a generovanie prezentačných dát. Aplikácia obsahuje iba dva django-admin príkazdy (opísané v špecifikácii).
+
+Na generovanie dát používame knižnicu [Faker](https://github.com/joke2k/faker) a na entomolocké dáta sme si napísali vlastné Providers v `importer/providers/*`.
+
+Import dát je momentálne jednoduché parsovanie CSV súboru, management príkaz bol písaný univerzálne s možnosťou pridávania vlastných ovládačov na nové dátové zdroje (priečinok `importer/providers/*`).
 
 ## Web
