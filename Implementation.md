@@ -62,3 +62,11 @@ Na generovanie dát používame knižnicu [Faker](https://github.com/joke2k/fake
 Import dát je momentálne jednoduché parsovanie CSV súboru, management príkaz bol písaný univerzálne s možnosťou pridávania vlastných ovládačov na nové dátové zdroje (priečinok `importer/providers/*`).
 
 ## Web
+
+Nosná časť projektu, ktorá nesie väčšinu aplikačnej logiky (implementovaná vo `web/views/*`). Každá časť systému má vlastný view, na ktorý vedie odkaz z `web/urls.py`.
+
+Šablónu k views sa nachádzajú v príslušnom priečinku v `/templates`. Používame dedičnosť šablón a máme napísané pomocné časti na skladanie Bootstrap formulárov a modálnych okien.
+
+Formuláre definujeme ako [Django Forms](https://docs.djangoproject.com/en/2.2/topics/forms/) objekty. 
+
+Front-end požíva AJAX na interakciu s niektorými formulármi (alebo ich prvkami) a tabuľkami (stránkovanie a filtrovanie). Na stránkovanie používame [Django Paginator](https://docs.djangoproject.com/en/2.2/topics/pagination/).
