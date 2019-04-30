@@ -92,7 +92,6 @@ s nejakým formálnym modelom.
 
 **Atribúty**:
 
-- nickname: možnosť prepísať automaticky generovaný taxonomický názov
 - genus: rod
 - subgenus: podrod
 - spieces: druh
@@ -201,9 +200,7 @@ Vytvoráranie používateľov v prvej fáze projektu bude výnimočné a na tak�
 konzolový nástroj [createsuperuser](https://docs.djangoproject.com/en/2.1/ref/django-admin/#createsuperuser),
 ktorý treba avšak patrične upraviť a nakofigurovať pre naše potreby.
 
-V rámci spomínaného scenára nainštalujeme aj front-end framework [Semantic UI](https://semantic-ui.com). Prácu si 
-zjednudúšíme už existujúcou komponentou [django2-semantic-ui](https://github.com/Sibyx/django2-semantic-ui), ktorú avšak tiež 
-pre naše potreby musíme upraviť.
+V rámci spomínaného scenára nainštalujeme aj front-end framework [Bootstrap](https://getbootstrap.com/). Django používa vlastné šablóny na generovanie formulárov, ktoré budeme musieť prepísať.
 
 ### Pridanie krabice
 
