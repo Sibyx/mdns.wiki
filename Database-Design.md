@@ -16,8 +16,10 @@ ktorý na tvorbu EER diagramov bohate stačí.
 
 **Poznámky**
 
-- trápia ma pomnožné názvy entít (spieces a subspieces), bude mi to robiť border v ORM (nemám rád bordel v ORM)
+- trápia ma pomnožné názvy entít (spieces a subspieces), bude mi to robiť bordel v ORM (nemám rád bordel v ORM)
 - nepáči sa mi riešenie tabuľky `organisms`
+
+Entity v dátovom modeli sú detailne opísané v časti [Špecifikácia](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/wiki/Specification).
 
 ![EER Diagram](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/blob/master/_docs/eer.png)
 
