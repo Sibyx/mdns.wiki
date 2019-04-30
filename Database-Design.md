@@ -25,4 +25,6 @@ Entity v dátovom modeli sú detailne opísané v časti [Špecifikácia](https:
 
 ## Vizualizácia reálnej DB
 
+Vizualizácia bola generovaná pomocou nástroja [SchemaCrawler](https://www.schemacrawler.com/).
+
 ![Database Diagram](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/blob/develop/_docs/database.png)
