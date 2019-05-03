@@ -70,3 +70,25 @@ Nosná časť projektu, ktorá nesie väčšinu aplikačnej logiky (implementova
 Formuláre definujeme ako [Django Forms](https://docs.djangoproject.com/en/2.2/topics/forms/) objekty. 
 
 Front-end požíva AJAX na interakciu s niektorými formulármi (alebo ich prvkami) a tabuľkami (stránkovanie a filtrovanie). Na stránkovanie používame [Django Paginator](https://docs.djangoproject.com/en/2.2/topics/pagination/).
+
+# Čo nás zaujalo
+
+Vyberáme, niekoľko problémov, ktoré nás zaujiali z implementočného hladiska pri riešení projektu a považujeme za potrebné aby boli spomenuté.
+
+## Bootstrap integrácia
+
+Aby sme zabezpečili jednoduché (časovo nenáročné) ale zároveň prívetivé používateľské rozhranie, rozhodli sme sa použiť [Bootstrap](https://getbootstrap.com/) framework. Nakoľko v projekte na vykreslovanie, spracovávanie a validáciu formulárov používame [Django Forms](https://docs.djangoproject.com/en/2.2/topics/forms/), museli sme vytvoriť metodiku na vykreslovanie bootstrap-like formulárov.
+
+Vytvorili sme čiastkové [Django šablóny](https://docs.djangoproject.com/en/2.2/ref/templates/builtins/#include), ktoré vykonávajú celú logiku vykreslovania:
+
+- `templates/_partials/bootstrap/form.html`: Šabolnána, ktorú používame na vykreslovanie jadra formulára, obsahuje cyklus, ktorý prechádza položkamy a odkazuje na čiastkovú šablónu, ktorá generuje jednotlivé položky formulára.
+- `templates/_partials/bootstrap/form.html`: Šablóna, ktorá vyberá aký typ položky sa ide vykresliť (či sa jedná o dátum, heslo alebo select). Aby sme vedeli detekovať typ widgetu, vytvorili sme filtre `field_type` `field_template` (web/templatetags/fieldtype), ktoré vrátia typ objektu, ktoré Django používa interne na vykreslenie widgetu a cestu k nami vytvorenej šablóne, ktorá definuje bootstrap šablónu.
+- `templates/_partials/bootstrap/fields/*`: Každý potencionálny prvok formulára má vlastnú šablónu, ktorá sa volá rovnako ako [Django Widget](https://docs.djangoproject.com/en/2.2/ref/forms/widgets/) objekt pre daný [Field](https://docs.djangoproject.com/en/2.2/ref/forms/fields/).
+
+## Dynamické tabuľky
+
+## ORM a transakcie
+
+## Select2
+
+## Generovanie dát
