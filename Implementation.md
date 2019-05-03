@@ -85,6 +85,8 @@ Vytvorili sme čiastkové [Django šablóny](https://docs.djangoproject.com/en/2
 - `templates/_partials/bootstrap/form.html`: Šablóna, ktorá vyberá aký typ položky sa ide vykresliť (či sa jedná o dátum, heslo alebo select). Aby sme vedeli detekovať typ widgetu, vytvorili sme filtre `field_type` `field_template` (web/templatetags/fieldtype), ktoré vrátia typ objektu, ktoré Django používa interne na vykreslenie widgetu a cestu k nami vytvorenej šablóne, ktorá definuje bootstrap šablónu.
 - `templates/_partials/bootstrap/fields/*.html`: Každý potencionálny prvok formulára má vlastnú šablónu, ktorá sa volá rovnako ako [Django Widget](https://docs.djangoproject.com/en/2.2/ref/forms/widgets/) objekt pre daný [Field](https://docs.djangoproject.com/en/2.2/ref/forms/fields/).
 
+Dôležité bolo napojiť funkcionalitu vykreslovania validačných chýb na Bootstrap štýlovanie.
+
 ## Dynamické tabuľky
 
 V projekte používame komponentu [bootstrap-table](https://bootstrap-table.com/) na vytváranie tabuliek. Rozhodli sme sa tak hlavne z performance dôvodov, pretože pri väčšom množstve dát, musíme paginovať aby sme nezatažovali databázu a aplikačný server.
@@ -93,6 +95,10 @@ Bootstrap-table, skladá AJAX požiadavku kde zohľadnuje filter a stránkovanie
 
 ## ORM a transakcie
 
+Práca s databázov v Django frameworky je veľmi elegantná. Volania na databázu sú formou transakcií aby sa zachovala atomickosť vytvárania entít a integrita dát. Každé volanie je prepared statement, ktorého hodnoty najprv prejdú sanitizáciou (kvôli SQL Injection).
+
+V projekte máme implementovaný vlastný `BaseModel` (`core/models/base.py`), ktorý má pretažený východzí QuerySet a Manager tak aby sme mali integrovaný soft-delete a hard-delete. Default Manager bol presunutý do objektu `objects_all` v modeli.
+
 ## Select2
 
-## Generovanie dát
+Namiesto natívnych `<select>` vstupov, používame [select2](https://select2.org/) komponentu, ktorá filtruje a paginuje dynamické dáta (ako napríklad vypĺňanie entít cez cudzie kľúče alebo číselníky). Na načítavanie záznamov sa používa AJAX.
