@@ -83,9 +83,13 @@ Vytvorili sme čiastkové [Django šablóny](https://docs.djangoproject.com/en/2
 
 - `templates/_partials/bootstrap/form.html`: Šabolnána, ktorú používame na vykreslovanie jadra formulára, obsahuje cyklus, ktorý prechádza položkamy a odkazuje na čiastkovú šablónu, ktorá generuje jednotlivé položky formulára.
 - `templates/_partials/bootstrap/form.html`: Šablóna, ktorá vyberá aký typ položky sa ide vykresliť (či sa jedná o dátum, heslo alebo select). Aby sme vedeli detekovať typ widgetu, vytvorili sme filtre `field_type` `field_template` (web/templatetags/fieldtype), ktoré vrátia typ objektu, ktoré Django používa interne na vykreslenie widgetu a cestu k nami vytvorenej šablóne, ktorá definuje bootstrap šablónu.
-- `templates/_partials/bootstrap/fields/*`: Každý potencionálny prvok formulára má vlastnú šablónu, ktorá sa volá rovnako ako [Django Widget](https://docs.djangoproject.com/en/2.2/ref/forms/widgets/) objekt pre daný [Field](https://docs.djangoproject.com/en/2.2/ref/forms/fields/).
+- `templates/_partials/bootstrap/fields/*.html`: Každý potencionálny prvok formulára má vlastnú šablónu, ktorá sa volá rovnako ako [Django Widget](https://docs.djangoproject.com/en/2.2/ref/forms/widgets/) objekt pre daný [Field](https://docs.djangoproject.com/en/2.2/ref/forms/fields/).
 
 ## Dynamické tabuľky
+
+V projekte používame komponentu [bootstrap-table](https://bootstrap-table.com/) na vytváranie tabuliek. Rozhodli sme sa tak hlavne z performance dôvodov, pretože pri väčšom množstve dát, musíme paginovať aby sme nezatažovali databázu a aplikačný server.
+
+Bootstrap-table, skladá AJAX požiadavku kde zohľadnuje filter a stránkovanie. Na strane servera používame [Django Pagonator](https://docs.djangoproject.com/en/2.2/topics/pagination/), ktorý upravuje [QuerySet](https://docs.djangoproject.com/en/2.2/ref/models/querysets/) podľa žiadaného stránkovania. Docielili sme tak veľmi svižné načítavanie záznamov v tabuľkách.
 
 ## ORM a transakcie
 
