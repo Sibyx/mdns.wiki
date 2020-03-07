@@ -2,8 +2,8 @@ Vitajte v dokumentácii k projektu MDNS implementovaný na predmet [DBS](https:/
 
 Projekt bol odovzdávaný na tri časti:
 
-- [1. odovzdanie: Autentifikácia & implementácia ORM mapovania](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/milestone/2)
-- [2. Odovzdanie: Import & krabice](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/milestone/3)
-- [3. Odovzdanie: Správa exemplárov & Dashboard](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/milestone/4)
+- [1. odovzdanie: Autentifikácia & implementácia ORM mapovania](https://github.com/Sibyx/mdns/milestone/2)
+- [2. Odovzdanie: Import & krabice](https://github.com/Sibyx/mdns/milestone/3)
+- [3. Odovzdanie: Správa exemplárov & Dashboard](https://github.com/Sibyx/mdns/milestone/4)
 
-Definícia konkrétnych úloh a popis ich spracovania sa nachádza v jednotlivých [GitHub Issues](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/issues), ktoré sú vizualizované pomocou [GitHub Projects](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/projects/1).
+Definícia konkrétnych úloh a popis ich spracovania sa nachádza v jednotlivých [GitHub Issues](https://github.com/Sibyx/mdns/issues), ktoré sú vizualizované pomocou [GitHub Projects](https://github.com/Sibyx/mdns/projects/1).
