@@ -19,12 +19,12 @@ ktorý na tvorbu EER diagramov bohate stačí.
 - trápia ma pomnožné názvy entít (spieces a subspieces), bude mi to robiť bordel v ORM (nemám rád bordel v ORM)
 - nepáči sa mi riešenie tabuľky `organisms`
 
-Entity v dátovom modeli sú detailne opísané v časti [Špecifikácia](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/wiki/Specification).
+Entity v dátovom modeli sú detailne opísané v časti [Špecifikácia](https://github.com/Sibyx/mdns/wiki/Specification).
 
-![EER Diagram](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/blob/master/_docs/eer.png)
+![EER Diagram](https://github.com/Sibyx/mdns/blob/master/_docs/eer.png)
 
 ## Vizualizácia reálnej DB
 
 Vizualizácia bola generovaná pomocou nástroja [SchemaCrawler](https://www.schemacrawler.com/).
 
-![Database Diagram](https://github.com/fiit-dbs-2019/dbs2019-project-assignment-nightgaunt/blob/develop/_docs/database.png)
+![Database Diagram](https://github.com/Sibyx/mdns/blob/master/_docs/database.png)
